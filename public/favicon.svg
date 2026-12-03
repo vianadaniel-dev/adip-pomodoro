@@ -1,6 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
-  <circle cx="60" cy="60" r="52" stroke="#1E293B" stroke-width="8" stroke-opacity="0.15"/>
-  <path d="M 60 8 A 52 52 0 1 1 14.97 86" stroke="#E11D48" stroke-width="8" stroke-linecap="round"/>
-  <path d="M 44 82 L 60 36 L 76 82" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="60" cy="68" r="5" fill="#E11D48"/>
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo redondeado moderno -->
+  <rect width="120" height="120" rx="28" fill="#1E1B4B"/>
+
+  <!-- Anillo base sutil (Ciclo completo) -->
+  <circle cx="60" cy="60" r="36" stroke="#4338CA" stroke-width="8" stroke-opacity="0.35"/>
+
+  <!-- Arco de progreso activo (Bloque Pomodoro) -->
+  <path d="M60 24C79.8823 24 96 40.1177 96 60C96 79.8823 79.8823 96 60 96C44.5 96 31.28 86.2 26.25 72.5"
+        stroke="url(#adip_gradient)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Núcleo de Enfoque (Estrella/Chispa minimalista en forma de 'A' abstracta) -->
+  <path d="M60 43L71 71H64.5L60 59L55.5 71H49L60 43Z" fill="#F8FAFC"/>
+  <circle cx="60" cy="76" r="3" fill="#F97316"/>
+
+  <!-- Definición de degradado energético -->
+  <defs>
+    <linearGradient id="adip_gradient" x1="26" y1="24" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F97316"/> <!-- Naranja Terracota: Energía y Enfoque -->
+      <stop offset="1" stop-color="#EC4899"/> <!-- Acento dinámico -->
+    </linearGradient>
+  </defs>
 </svg>

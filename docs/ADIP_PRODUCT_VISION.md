@@ -23,11 +23,11 @@ En un entorno digital saturado de notificaciones, multitarea constante y aplicac
 
 ## 💡 Slogan
 
-> **"Enfoque sin fricción, resultados con intención."**
+> **"Tu ritmo. Tu enfoque. Tu productividad."**
 
 *(Alternativas secundarias según contexto de uso)*:
+* **Propósito / Valor:** *"Enfoque sin fricción, resultados con intención."*
 * **Para estudiantes:** *"Domina tu tiempo, conquista tus metas."*
-* **Minimalista (UI / Landing):** *"Tu ritmo. Tu enfoque. Tu productividad."*
 
 ---
 
@@ -39,7 +39,12 @@ El logotipo de **ADIP** fusiona dos elementos clave:
 2. **Un núcleo o chispa central (El "Punto de Enfoque"):** Simboliza la concentración absoluta y la claridad mental en el momento presente.
 
 ### Propuesta Vectorial (SVG Listo para Usar)
-Puedes utilizar este código SVG directamente en el `favicon.svg` o en la barra de navegación de tu aplicación web:
+El logotipo ya está guardado y listo para usarse en [`public/favicon.svg`](../public/favicon.svg):
+
+![Logotipo ADIP](../public/favicon.svg)
+
+<details>
+<summary>Ver código SVG</summary>
 
 ```svg
 <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -66,6 +71,8 @@ Puedes utilizar este código SVG directamente en el `favicon.svg` o en la barra 
   </defs>
 </svg>
 ```
+
+</details>
 
 ### Paleta de Identidad de Marca
 * **Índigo Profundo (`#1E1B4B`):** Transmite calma, seriedad, profundidad intelectual y ausencia de distracciones.

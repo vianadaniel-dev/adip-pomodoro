@@ -1,6 +1,6 @@
 # ADIP — Application Developed to Increase Productivity
 
-> **Enfócate en lo que importa, un bloque a la vez.**
+> **Tu ritmo. Tu enfoque. Tu productividad.**
 
 ADIP es una aplicación web minimalista de productividad personal diseñada para gestionar sesiones de estudio y trabajo profundo mediante la metodología Pomodoro, integrando seguimiento de tareas y métricas diarias sin fricción.
 
@@ -23,3 +23,4 @@ ADIP es una aplicación web minimalista de productividad personal diseñada para
 ```bash
 npm install
 npm run dev
+```
