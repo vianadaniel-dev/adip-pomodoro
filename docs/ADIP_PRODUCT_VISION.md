@@ -25,10 +25,6 @@ En un entorno digital saturado de notificaciones, multitarea constante y aplicac
 
 > **"Tu ritmo. Tu enfoque. Tu productividad."**
 
-*(Alternativas secundarias según contexto de uso)*:
-* **Propósito / Valor:** *"Enfoque sin fricción, resultados con intención."*
-* **Para estudiantes:** *"Domina tu tiempo, conquista tus metas."*
-
 ---
 
 ## 🎨 Concepto y Diseño de Logotipo
