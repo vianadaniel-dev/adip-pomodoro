@@ -1,12 +1,20 @@
+# Dependencias y build
 node_modules/
 dist/
 build/
+*.tsbuildinfo
+coverage/
+
 # Entorno y sistema
 .env
 .env.local
+.env.*.local
 .DS_Store
 Thumbs.db
+*.log
 
-# Editores
+# Plataformas y editores
+.vercel/
+.netlify/
 .vscode/
 .idea/

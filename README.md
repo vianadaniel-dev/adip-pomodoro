@@ -8,19 +8,73 @@ ADIP es una aplicación web minimalista de productividad personal diseñada para
 - [Visión de Producto, Misión e Identidad Visual (SVG)](./docs/ADIP_PRODUCT_VISION.md)
 
 ## Características Principales
-- **Motor Pomodoro de Alta Precisión:** Temporizador basado en marcas de tiempo reales (`Date.now()`) para evitar desviaciones en segundo plano.
-- **Gestor de Tareas Vinculado:** Asigna bloques estimados a cada tarea y registra el progreso automáticamente al completar cada ciclo.
-- **Persistencia Local:** Datos y configuraciones guardados automáticamente en el navegador (`localStorage`) sin necesidad de cuentas ni servidores complejos.
-- **Interfaz Adaptativa:** Cambio dinámico de paleta visual según el estado (*Enfoque*, *Descanso Corto*, *Descanso Largo*) y soporte nativo para modo oscuro.
+- **Motor Pomodoro de Alta Precisión:** Temporizador basado en marcas de tiempo reales (`Date.now()` vs `targetEndTime`) para evitar desviaciones en segundo plano, con título dinámico en la pestaña (`document.title`).
+- **Ciclos Automáticos y Personalización:** Duraciones configurables de *Enfoque*, *Descanso Corto* y *Descanso Largo*, intervalo personalizable y auto-inicio opcional.
+- **Gestor de Tareas Vinculado:** Crea, edita, elimina y completa tareas asignando bloques estimados y vinculando una **Tarea Activa** que suma progreso automáticamente al completar cada Pomodoro.
+- **Alertas Sensoriales:** Campana armónica generada con Web Audio API (sin archivos externos y con control de volumen/silencio) más soporte para notificaciones de escritorio (`Notification API`).
+- **Estadísticas Diarias:** Conteo de Pomodoros completados y minutos de enfoque acumulados en el día, con reinicio automático al cambiar de fecha.
+- **Interfaz Adaptativa:** Paleta dinámica según el estado (*Enfoque*, *Descanso Corto*, *Descanso Largo*), anillo de progreso SVG con tipografía `tabular-nums` y modo oscuro/claro automático o manual.
 
 ## Stack Tecnológico
-- **Frontend:** React + TypeScript + Vite
+- **Frontend:** React 18 + TypeScript + Vite
 - **Estilos:** Tailwind CSS + Lucide Icons
-- **Despliegue:** Vercel / Netlify / Docker
+- **Persistencia:** `localStorage`
+- **Despliegue:** Vercel (`vercel.json`) · Netlify (`netlify.toml`) · Docker (`Dockerfile` + `nginx.conf`)
+
+## Estructura del Proyecto
+```text
+adip-pomodoro/
+├── docs/ADIP_PRODUCT_VISION.md
+├── public/favicon.svg
+├── src/
+│   ├── components/
+│   │   ├── DailyStats.tsx
+│   │   ├── Header.tsx
+│   │   ├── ModeSelector.tsx
+│   │   ├── SettingsModal.tsx
+│   │   ├── TaskList.tsx
+│   │   └── TimerDisplay.tsx
+│   ├── hooks/
+│   │   ├── useLocalStorage.ts
+│   │   ├── usePomodoro.ts
+│   │   ├── useTasks.ts
+│   │   └── useTheme.ts
+│   ├── types/pomodoro.ts
+│   ├── utils/
+│   │   ├── notifications.ts
+│   │   ├── sound.ts
+│   │   └── time.ts
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── Dockerfile
+├── nginx.conf
+├── netlify.toml
+└── vercel.json
+```
 
 ## Inicio Rápido
-*(Esta sección se actualizará una vez generada la estructura base del código)*
+
+### Desarrollo local
 ```bash
 npm install
 npm run dev
 ```
+
+### Verificación y build de producción
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+### Despliegue con Docker (Nginx)
+```bash
+docker build -t adip-pomodoro .
+docker run -d -p 8080:80 --name adip adip-pomodoro
+```
+Luego abre `http://localhost:8080`.
+
+### Despliegue en Vercel / Netlify
+- **Vercel:** Importa el repositorio o ejecuta `npx vercel --prod` (usa `vercel.json` automáticamente).
+- **Netlify:** Conecta el repositorio o ejecuta `npx netlify deploy --prod` (usa `netlify.toml` automáticamente).
