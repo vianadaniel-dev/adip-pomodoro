@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+# Entorno y sistema
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
