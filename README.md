@@ -1,4 +1,4 @@
-# ADIP — Application Developed to Increase Productivity
+# ADIP — Application Designed to Increase Productivity
 
 > **Tu ritmo. Tu enfoque. Tu productividad.**
 
