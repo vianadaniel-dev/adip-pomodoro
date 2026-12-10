@@ -1,0 +1,104 @@
+.adip-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--adip-page-bg);
+  transition: background-color 500ms ease;
+}
+
+.adip-ambient-glow {
+  pointer-events: none;
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 440px;
+  background: linear-gradient(
+    180deg,
+    var(--adip-glow-start) 0%,
+    var(--adip-glow-mid) 50%,
+    transparent 100%
+  );
+  transition: background 500ms ease;
+}
+
+.adip-card {
+  border-radius: 1.5rem;
+  border: 1px solid var(--adip-border);
+  background-color: var(--adip-surface-card);
+  box-shadow: var(--adip-shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+.adip-stat-card {
+  border-radius: 1rem;
+  border: 1px solid var(--adip-border);
+  background-color: var(--adip-surface-card);
+  box-shadow: var(--adip-shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+.adip-icon-btn {
+  border-radius: 0.75rem;
+  border: 1px solid var(--adip-border);
+  background-color: var(--adip-surface-card);
+  color: var(--adip-text-secondary);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.adip-icon-btn:hover {
+  background-color: var(--adip-surface-hover);
+  color: var(--adip-text-primary);
+}
+
+.adip-brand-wordmark {
+  font-family: var(--adip-font-display);
+  color: var(--adip-text-primary);
+}
+
+.adip-input {
+  border: 1px solid var(--adip-border-strong);
+  background-color: var(--adip-surface-input);
+  color: var(--adip-text-primary);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.adip-input::placeholder {
+  color: var(--adip-text-faint);
+}
+
+.adip-input:focus {
+  outline: none;
+  border-color: var(--adip-indigo-ring);
+  box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.18);
+}
+
+.adip-accent-btn {
+  background-color: var(--adip-accent);
+  color: #FFFFFF;
+  transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+}
+
+.adip-accent-btn:hover:not(:disabled) {
+  background-color: var(--adip-accent-hover);
+}
+
+.adip-accent-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.adip-primary-brand-btn {
+  background-color: var(--adip-indigo-deep);
+  color: #FFFFFF;
+  transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+}
+
+.adip-primary-brand-btn:hover:not(:disabled) {
+  background-color: var(--adip-indigo-ring);
+}
+
+.dark .adip-primary-brand-btn {
+  background-color: var(--adip-terracotta);
+}
+
+.dark .adip-primary-brand-btn:hover:not(:disabled) {
+  background-color: var(--adip-terracotta-hover);
+}

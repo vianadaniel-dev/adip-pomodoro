@@ -1,0 +1,30 @@
+.adip-task-item {
+  border-radius: 1rem;
+  border: 1px solid var(--adip-border);
+  background-color: var(--adip-surface-subtle);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.adip-task-item:hover {
+  border-color: var(--adip-border-strong);
+}
+
+.adip-task-item-active {
+  border-color: var(--adip-accent-border);
+  background-color: var(--adip-accent-soft);
+  box-shadow: var(--adip-shadow-card);
+}
+
+.adip-task-progress-track {
+  background-color: var(--adip-border);
+}
+
+.adip-task-progress-fill {
+  background-color: var(--adip-accent);
+  transition: width 300ms ease;
+}
+
+.adip-task-active-pill {
+  background-color: var(--adip-accent);
+  color: #FFFFFF;
+}

@@ -1,0 +1,8 @@
+@import './variables.css';
+@import './base.css';
+@import './components/layout.css';
+@import './components/timer.css';
+@import './components/tasks.css';
+@import './components/auth.css';
+@import './components/spotify.css';
+@import './components/modal.css';

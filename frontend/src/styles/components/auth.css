@@ -1,0 +1,66 @@
+.adip-auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  background-color: var(--adip-bg-focus);
+  overflow: hidden;
+}
+
+.adip-auth-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 430px;
+  border-radius: 1.75rem;
+  border: 1px solid var(--adip-border);
+  background-color: var(--adip-surface-card-solid);
+  box-shadow: var(--adip-shadow-elevated);
+  padding: 2rem;
+}
+
+.adip-auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.875rem;
+  background-color: var(--adip-surface-subtle);
+  border: 1px solid var(--adip-border);
+}
+
+.adip-auth-tab {
+  border-radius: 0.625rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--adip-text-muted);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.adip-auth-tab-active {
+  background-color: var(--adip-indigo-deep);
+  color: #FFFFFF;
+}
+
+.dark .adip-auth-tab-active {
+  background-color: var(--adip-terracotta);
+  color: #FFFFFF;
+}
+
+.adip-auth-error {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(225, 29, 72, 0.28);
+  background-color: rgba(225, 29, 72, 0.08);
+  color: #BE123C;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.8125rem;
+}
+
+.dark .adip-auth-error {
+  background-color: rgba(225, 29, 72, 0.16);
+  color: #FDA4AF;
+}

@@ -5,13 +5,25 @@ build/
 *.tsbuildinfo
 coverage/
 
-# Entorno y sistema
+# Entorno y secretos
 .env
 .env.local
 .env.*.local
+!.env.example
+
+# Volúmenes y datos locales de bases de datos
+pgdata/
+postgres_data/
+data/postgres/
+*.sqlite
+*.sqlite3
+*.db
+
+# Sistema operativo y logs
 .DS_Store
 Thumbs.db
 *.log
+npm-debug.log*
 
 # Plataformas y editores
 .vercel/

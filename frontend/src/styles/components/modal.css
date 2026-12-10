@@ -1,0 +1,21 @@
+.adip-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(11, 10, 26, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.adip-modal-panel {
+  width: 100%;
+  max-width: 28rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--adip-border);
+  background-color: var(--adip-surface-card-solid);
+  box-shadow: var(--adip-shadow-elevated);
+  padding: 1.5rem;
+}

@@ -1,0 +1,162 @@
+/* ==========================================================================
+   ADIP Design System — Variables de Color y Tipografía
+   Paleta extraída estrictamente de docs/ADIP_PRODUCT_VISION.md,
+   public/favicon.svg y estilos originales de ADIP.
+   ========================================================================== */
+
+:root {
+  /* Paleta de Identidad de Marca (Brand Identity) */
+  --adip-indigo-deep: #1E1B4B;
+  --adip-indigo-ring: #4338CA;
+  --adip-indigo-soft: #6366F1;
+  --adip-terracotta: #F97316;
+  --adip-terracotta-hover: #EA580C;
+  --adip-accent-pink: #EC4899;
+  --adip-sage: #10B981;
+  --adip-sage-hover: #059669;
+  --adip-sky: #0EA5E9;
+  --adip-sky-hover: #0284C7;
+  --adip-danger: #E11D48;
+
+  /* Superficies y Fondos — Modo Claro */
+  --adip-bg-focus: #F8FAFC;
+  --adip-bg-short-break: rgba(236, 253, 245, 0.45);
+  --adip-bg-long-break: rgba(240, 249, 255, 0.45);
+  --adip-surface-card: rgba(255, 255, 255, 0.85);
+  --adip-surface-card-solid: #FFFFFF;
+  --adip-surface-subtle: #F8FAFC;
+  --adip-surface-input: #FFFFFF;
+  --adip-surface-hover: #F1F5F9;
+
+  /* Tipografía y Bordes — Modo Claro */
+  --adip-text-primary: #0F172A;
+  --adip-text-secondary: #475569;
+  --adip-text-muted: #64748B;
+  --adip-text-faint: #94A3B8;
+  --adip-border: rgba(226, 232, 240, 0.85);
+  --adip-border-strong: #CBD5E1;
+
+  /* Anillo y Estados — Modo Claro */
+  --adip-ring-track-focus: rgba(199, 210, 254, 0.7);
+  --adip-ring-track-short-break: rgba(167, 243, 208, 0.7);
+  --adip-ring-track-long-break: rgba(186, 230, 253, 0.7);
+
+  /* Selección y Sombras */
+  --adip-selection-bg: rgba(249, 115, 22, 0.2);
+  --adip-selection-text: #EA580C;
+  --adip-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --adip-shadow-elevated: 0 20px 45px -12px rgba(30, 27, 75, 0.22);
+
+  /* Tokens Semánticos Activos (por defecto: focus) */
+  --adip-page-bg: var(--adip-bg-focus);
+  --adip-accent: var(--adip-terracotta);
+  --adip-accent-hover: var(--adip-terracotta-hover);
+  --adip-accent-soft: rgba(249, 115, 22, 0.1);
+  --adip-accent-border: rgba(249, 115, 22, 0.25);
+  --adip-accent-text: #C2410C;
+  --adip-ring-track: var(--adip-ring-track-focus);
+  --adip-glow-start: rgba(99, 102, 241, 0.1);
+  --adip-glow-mid: rgba(249, 115, 22, 0.1);
+
+  /* Tipografía */
+  --adip-font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --adip-font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.dark {
+  /* Superficies y Fondos — Modo Oscuro (exactos del diseño original ADIP) */
+  --adip-bg-focus: #0B0A1A;
+  --adip-bg-short-break: #071512;
+  --adip-bg-long-break: #08121E;
+  --adip-surface-card: rgba(15, 23, 42, 0.75);
+  --adip-surface-card-solid: #0F172A;
+  --adip-surface-subtle: rgba(2, 6, 23, 0.55);
+  --adip-surface-input: rgba(2, 6, 23, 0.65);
+  --adip-surface-hover: #1E293B;
+
+  /* Tipografía y Bordes — Modo Oscuro */
+  --adip-text-primary: #F1F5F9;
+  --adip-text-secondary: #CBD5E1;
+  --adip-text-muted: #94A3B8;
+  --adip-text-faint: #64748B;
+  --adip-border: #1E293B;
+  --adip-border-strong: #334155;
+
+  /* Anillo — Modo Oscuro */
+  --adip-ring-track-focus: #1E1B4B;
+  --adip-ring-track-short-break: #022C22;
+  --adip-ring-track-long-break: #082F49;
+
+  --adip-selection-text: #FDBA74;
+  --adip-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --adip-shadow-elevated: 0 24px 50px -12px rgba(0, 0, 0, 0.6);
+
+  --adip-page-bg: var(--adip-bg-focus);
+  --adip-accent-soft: rgba(249, 115, 22, 0.15);
+  --adip-accent-border: rgba(249, 115, 22, 0.32);
+  --adip-accent-text: #FDBA74;
+  --adip-ring-track: var(--adip-ring-track-focus);
+  --adip-glow-start: rgba(99, 102, 241, 0.16);
+  --adip-glow-mid: rgba(249, 115, 22, 0.1);
+}
+
+/* Estados Adaptativos por Modo Pomodoro */
+[data-mode='focus'] {
+  --adip-page-bg: var(--adip-bg-focus);
+  --adip-accent: var(--adip-terracotta);
+  --adip-accent-hover: var(--adip-terracotta-hover);
+  --adip-accent-soft: rgba(249, 115, 22, 0.1);
+  --adip-accent-border: rgba(249, 115, 22, 0.25);
+  --adip-accent-text: #C2410C;
+  --adip-ring-track: var(--adip-ring-track-focus);
+  --adip-glow-start: rgba(99, 102, 241, 0.1);
+  --adip-glow-mid: rgba(249, 115, 22, 0.1);
+}
+
+.dark [data-mode='focus'] {
+  --adip-accent-soft: rgba(249, 115, 22, 0.15);
+  --adip-accent-border: rgba(249, 115, 22, 0.32);
+  --adip-accent-text: #FDBA74;
+  --adip-glow-start: rgba(99, 102, 241, 0.16);
+  --adip-glow-mid: rgba(249, 115, 22, 0.1);
+}
+
+[data-mode='shortBreak'] {
+  --adip-page-bg: var(--adip-bg-short-break);
+  --adip-accent: var(--adip-sage);
+  --adip-accent-hover: var(--adip-sage-hover);
+  --adip-accent-soft: rgba(16, 185, 129, 0.1);
+  --adip-accent-border: rgba(16, 185, 129, 0.25);
+  --adip-accent-text: #047857;
+  --adip-ring-track: var(--adip-ring-track-short-break);
+  --adip-glow-start: rgba(16, 185, 129, 0.15);
+  --adip-glow-mid: rgba(20, 184, 166, 0.06);
+}
+
+.dark [data-mode='shortBreak'] {
+  --adip-accent-soft: rgba(16, 185, 129, 0.15);
+  --adip-accent-border: rgba(16, 185, 129, 0.32);
+  --adip-accent-text: #6EE7B7;
+  --adip-glow-start: rgba(16, 185, 129, 0.16);
+  --adip-glow-mid: rgba(20, 184, 166, 0.1);
+}
+
+[data-mode='longBreak'] {
+  --adip-page-bg: var(--adip-bg-long-break);
+  --adip-accent: var(--adip-sky);
+  --adip-accent-hover: var(--adip-sky-hover);
+  --adip-accent-soft: rgba(14, 165, 233, 0.1);
+  --adip-accent-border: rgba(14, 165, 233, 0.25);
+  --adip-accent-text: #0369A1;
+  --adip-ring-track: var(--adip-ring-track-long-break);
+  --adip-glow-start: rgba(14, 165, 233, 0.15);
+  --adip-glow-mid: rgba(99, 102, 241, 0.06);
+}
+
+.dark [data-mode='longBreak'] {
+  --adip-accent-soft: rgba(14, 165, 233, 0.15);
+  --adip-accent-border: rgba(14, 165, 233, 0.32);
+  --adip-accent-text: #7DD3FC;
+  --adip-glow-start: rgba(14, 165, 233, 0.16);
+  --adip-glow-mid: rgba(99, 102, 241, 0.1);
+}

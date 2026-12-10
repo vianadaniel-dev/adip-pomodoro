@@ -35,9 +35,9 @@ El logotipo de **ADIP** fusiona dos elementos clave:
 2. **Un núcleo o chispa central (El "Punto de Enfoque"):** Simboliza la concentración absoluta y la claridad mental en el momento presente.
 
 ### Propuesta Vectorial (SVG Listo para Usar)
-El logotipo ya está guardado y listo para usarse en [`public/favicon.svg`](../public/favicon.svg):
+El logotipo ya está guardado y listo para usarse en [`frontend/public/favicon.svg`](../frontend/public/favicon.svg):
 
-![Logotipo ADIP](../public/favicon.svg)
+![Logotipo ADIP](../frontend/public/favicon.svg)
 
 <details>
 <summary>Ver código SVG</summary>

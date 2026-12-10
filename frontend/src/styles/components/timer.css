@@ -1,0 +1,43 @@
+.adip-mode-tabs {
+  border: 1px solid var(--adip-border);
+  background-color: var(--adip-surface-card);
+  box-shadow: var(--adip-shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+.adip-mode-tab-active {
+  background-color: var(--adip-accent);
+  color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
+}
+
+.adip-mode-badge {
+  background-color: var(--adip-accent-soft);
+  border: 1px solid var(--adip-accent-border);
+  color: var(--adip-accent-text);
+}
+
+.adip-mode-badge-dot {
+  background-color: var(--adip-accent);
+}
+
+.adip-timer-track {
+  stroke: var(--adip-ring-track);
+}
+
+.adip-timer-progress {
+  stroke: var(--adip-accent);
+  transition: stroke-dashoffset 300ms ease-out, stroke 300ms ease;
+}
+
+.adip-cycle-dot-filled {
+  background-color: var(--adip-accent);
+}
+
+.adip-cycle-dot-empty {
+  background-color: var(--adip-border-strong);
+}
+
+.adip-accent-text {
+  color: var(--adip-accent);
+}

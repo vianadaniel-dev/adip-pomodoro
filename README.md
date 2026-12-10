@@ -1,80 +1,170 @@
-# ADIP — Application Designed to Increase Productivity
+# ADIP — Application Developed to Increase Productivity
 
 > **Tu ritmo. Tu enfoque. Tu productividad.**
 
-ADIP es una aplicación web minimalista de productividad personal diseñada para gestionar sesiones de estudio y trabajo profundo mediante la metodología Pomodoro, integrando seguimiento de tareas y métricas diarias sin fricción.
+ADIP es una plataforma web Full-Stack minimalista de productividad personal basada en la metodología Pomodoro, con cuentas de usuario seguras (JWT + bcrypt), persistencia en PostgreSQL, gestor de tareas vinculado al temporizador e integración modular con **Spotify** (estilo Waze) para controlar música de enfoque sin distracciones.
 
-## Documentación del Proyecto
+## Documentación de Producto
 - [Visión de Producto, Misión e Identidad Visual (SVG)](./docs/ADIP_PRODUCT_VISION.md)
 
-## Características Principales
-- **Motor Pomodoro de Alta Precisión:** Temporizador basado en marcas de tiempo reales (`Date.now()` vs `targetEndTime`) para evitar desviaciones en segundo plano, con título dinámico en la pestaña (`document.title`).
-- **Ciclos Automáticos y Personalización:** Duraciones configurables de *Enfoque*, *Descanso Corto* y *Descanso Largo*, intervalo personalizable y auto-inicio opcional.
-- **Gestor de Tareas Vinculado:** Crea, edita, elimina y completa tareas asignando bloques estimados y vinculando una **Tarea Activa** que suma progreso automáticamente al completar cada Pomodoro.
-- **Alertas Sensoriales:** Campana armónica generada con Web Audio API (sin archivos externos y con control de volumen/silencio) más soporte para notificaciones de escritorio (`Notification API`).
-- **Estadísticas Diarias:** Conteo de Pomodoros completados y minutos de enfoque acumulados en el día, con reinicio automático al cambiar de fecha.
-- **Interfaz Adaptativa:** Paleta dinámica según el estado (*Enfoque*, *Descanso Corto*, *Descanso Largo*), anillo de progreso SVG con tipografía `tabular-nums` y modo oscuro/claro automático o manual.
+## Arquitectura del Monorepo
 
-## Stack Tecnológico
-- **Frontend:** React 18 + TypeScript + Vite
-- **Estilos:** Tailwind CSS + Lucide Icons
-- **Persistencia:** `localStorage`
-- **Despliegue:** Vercel (`vercel.json`) · Netlify (`netlify.toml`) · Docker (`Dockerfile` + `nginx.conf`)
-
-## Estructura del Proyecto
 ```text
 adip-pomodoro/
+├── backend/                          # API REST (Node.js + Express + TypeScript + PostgreSQL)
+│   ├── src/
+│   │   ├── config/env.ts             # Variables de entorno tipadas
+│   │   ├── db/
+│   │   │   ├── pool.ts               # Pool de conexiones PostgreSQL
+│   │   │   ├── schema.sql            # Tablas: users, tasks, pomodoro_sessions, spotify_tokens
+│   │   │   └── migrate.ts            # Ejecutor automático de migraciones
+│   │   ├── middleware/
+│   │   │   ├── auth.ts               # Middleware JWT Bearer
+│   │   │   └── errorHandler.ts       # Manejo centralizado de errores y Zod
+│   │   ├── routes/
+│   │   │   ├── auth.routes.ts        # POST /register, POST /login, GET /me, PATCH /settings
+│   │   │   ├── tasks.routes.ts       # CRUD de tareas por usuario
+│   │   │   ├── sessions.routes.ts    # Registro de bloques Pomodoro y estadísticas diarias
+│   │   │   └── spotify.routes.ts     # OAuth 2.0 + proxy de reproducción y playlists
+│   │   ├── services/spotifyService.ts# Flujo OAuth, refresco automático de tokens y Web API
+│   │   ├── types/models.ts
+│   │   ├── app.ts
+│   │   └── index.ts
+│   ├── Dockerfile                    # Multi-stage producción
+│   └── .env.example
+├── frontend/                         # SPA (React 18 + Vite + TypeScript + CSS Modular)
+│   ├── public/favicon.svg            # Logotipo SVG oficial de ADIP
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── AdipLogo.tsx
+│   │   │   ├── AuthView.tsx          # Pantallas de Inicio de Sesión y Registro
+│   │   │   ├── DailyStats.tsx
+│   │   │   ├── Header.tsx
+│   │   │   ├── ModeSelector.tsx
+│   │   │   ├── SettingsModal.tsx
+│   │   │   ├── SpotifyPlayer.tsx     # Mini-reproductor modular estilo Waze
+│   │   │   ├── TaskList.tsx
+│   │   │   └── TimerDisplay.tsx
+│   │   ├── context/AuthContext.tsx
+│   │   ├── hooks/
+│   │   │   ├── usePomodoro.ts
+│   │   │   ├── useSpotify.ts
+│   │   │   ├── useTasks.ts
+│   │   │   └── useTheme.ts
+│   │   ├── services/api.ts           # Cliente HTTP usando VITE_API_URL
+│   │   ├── styles/
+│   │   │   ├── variables.css         # Paleta oficial ADIP en variables CSS
+│   │   │   ├── base.css
+│   │   │   ├── index.css
+│   │   │   └── components/           # CSS modular por componente
+│   │   ├── types/pomodoro.ts
+│   │   └── utils/
+│   ├── Dockerfile                    # Multi-stage (Vite -> Nginx)
+│   ├── nginx.conf                    # SPA + reverse proxy /api -> backend:4000
+│   ├── vercel.json
+│   └── .env.example
 ├── docs/ADIP_PRODUCT_VISION.md
-├── public/favicon.svg
-├── src/
-│   ├── components/
-│   │   ├── DailyStats.tsx
-│   │   ├── Header.tsx
-│   │   ├── ModeSelector.tsx
-│   │   ├── SettingsModal.tsx
-│   │   ├── TaskList.tsx
-│   │   └── TimerDisplay.tsx
-│   ├── hooks/
-│   │   ├── useLocalStorage.ts
-│   │   ├── usePomodoro.ts
-│   │   ├── useTasks.ts
-│   │   └── useTheme.ts
-│   ├── types/pomodoro.ts
-│   ├── utils/
-│   │   ├── notifications.ts
-│   │   ├── sound.ts
-│   │   └── time.ts
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── Dockerfile
-├── nginx.conf
-├── netlify.toml
-└── vercel.json
+├── docker-compose.yml                # PostgreSQL local para desarrollo
+├── docker-compose.prod.yml           # Stack completo para AWS EC2 (Frontend+Nginx, Backend, PG)
+├── .env.example
+└── package.json                      # Scripts raíz del monorepo
 ```
 
-## Inicio Rápido
+## Paleta de Identidad de Marca (Centralizada en `frontend/src/styles/variables.css`)
+- **Índigo Profundo:** `#1E1B4B` (`--adip-indigo-deep`) y `#4338CA` (`--adip-indigo-ring`)
+- **Naranja Terracota (Enfoque):** `#F97316` (`--adip-terracotta`) / `#EA580C` (`--adip-terracotta-hover`)
+- **Verde Salvia (Descanso Corto):** `#10B981` (`--adip-sage`) / `#059669` (`--adip-sage-hover`)
+- **Azul Cielo (Descanso Largo):** `#0EA5E9` (`--adip-sky`) / `#0284C7` (`--adip-sky-hover`)
+- **Fondos Oscuros:** `#0B0A1A` (Enfoque), `#071512` (Descanso Corto), `#08121E` (Descanso Largo)
 
-### Desarrollo local
+---
+
+## Ejecución en Local
+
+### Requisitos previos
+- Node.js 20+ y npm
+- PostgreSQL 15+ (local o mediante Docker)
+
+### 1. Configurar variables de entorno
+Copia las plantillas si aún no tienes archivos `.env`:
 ```bash
-npm install
-npm run dev
+cp .env.example .env
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
 ```
 
-### Verificación y build de producción
+### 2. Levantar PostgreSQL local (opcional con Docker)
+```bash
+docker compose up -d
+```
+*(Si ya usas PostgreSQL local, asegúrate de crear la base de datos indicada en `DATABASE_URL`.)*
+
+### 3. Instalar dependencias
+```bash
+npm run install:all
+```
+
+### 4. Iniciar Backend y Frontend en modo desarrollo
+En dos terminales:
+```bash
+# Terminal 1 — Backend (http://localhost:4000)
+npm run dev:backend
+
+# Terminal 2 — Frontend (http://localhost:5173 con proxy automático a /api)
+npm run dev:frontend
+```
+Al iniciar el backend, las tablas (`users`, `tasks`, `pomodoro_sessions`, `spotify_tokens`) se crean automáticamente.
+
+### 5. Configurar Spotify OAuth 2.0 (Opcional)
+1. Crea una app en [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
+2. Agrega como **Redirect URI**:
+   - Local: `http://localhost:4000/api/spotify/callback`
+   - Producción (EC2): `https://tu-dominio.com/api/spotify/callback`
+3. Copia el **Client ID** y **Client Secret** en `SPOTIFY_CLIENT_ID` y `SPOTIFY_CLIENT_SECRET` dentro de `backend/.env` (o `.env` raíz en Docker).
+
+### Verificación de compilación y linting
 ```bash
 npm run lint
 npm run build
-npm run preview
 ```
 
-### Despliegue con Docker (Nginx)
-```bash
-docker build -t adip-pomodoro .
-docker run -d -p 8080:80 --name adip adip-pomodoro
-```
-Luego abre `http://localhost:8080`.
+---
 
-### Despliegue en Vercel / Netlify
-- **Vercel:** Importa el repositorio o ejecuta `npx vercel --prod` (usa `vercel.json` automáticamente).
-- **Netlify:** Conecta el repositorio o ejecuta `npx netlify deploy --prod` (usa `netlify.toml` automáticamente).
+## Despliegue en Producción
+
+### Opción A: AWS EC2 con Docker Compose + Nginx (Recomendado Full-Stack)
+1. Conéctate a tu instancia EC2 (Ubuntu/Amazon Linux con Docker y Docker Compose instalados) y clona el repositorio.
+2. Configura el archivo `.env` en la raíz a partir de `.env.example`:
+   ```bash
+   cp .env.example .env
+   nano .env
+   ```
+   Asegúrate de establecer valores seguros para:
+   - `POSTGRES_PASSWORD`
+   - `JWT_SECRET` (mínimo 32 caracteres aleatorios)
+   - `FRONTEND_URL` (ej. `https://tu-dominio.com` o `http://<IP_EC2>`)
+   - `CORS_ORIGINS` (mismo valor que `FRONTEND_URL`)
+   - `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` y `SPOTIFY_REDIRECT_URI` (ej. `https://tu-dominio.com/api/spotify/callback`)
+   - `VITE_API_URL=` (vacío, ya que Nginx hace reverse proxy de `/api/*` hacia `backend:4000`)
+3. Construye y levanta los servicios:
+   ```bash
+   docker compose -f docker-compose.prod.yml up -d --build
+   ```
+4. Verifica el estado y salud de los contenedores:
+   ```bash
+   docker compose -f docker-compose.prod.yml ps
+   curl http://localhost/api/health
+   ```
+Los datos de PostgreSQL persisten en el volumen Docker `adip_postgres_data`.
+
+### Opción B: Frontend en Vercel + Backend en AWS EC2 / Render / Railway
+1. Despliega el servicio `backend/` (con PostgreSQL) y obtén su URL HTTPS pública (ej. `https://api.tudominio.com`).
+2. En el backend configura:
+   - `FRONTEND_URL=https://tu-app.vercel.app`
+   - `CORS_ORIGINS=https://tu-app.vercel.app`
+   - `SPOTIFY_REDIRECT_URI=https://api.tudominio.com/api/spotify/callback`
+3. En **Vercel**, importa el repositorio configurando:
+   - **Root Directory:** `frontend`
+   - **Framework Preset:** `Vite` (detectado automáticamente por `frontend/vercel.json`)
+   - **Environment Variable:** `VITE_API_URL=https://api.tudominio.com`
+4. Despliega con `vercel --prod` o mediante integración continua con Git.
