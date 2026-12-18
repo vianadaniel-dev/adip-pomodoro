@@ -4,8 +4,9 @@
 
 ADIP es una plataforma web Full-Stack minimalista de productividad personal basada en la metodología Pomodoro, con cuentas de usuario seguras (JWT + bcrypt), persistencia en PostgreSQL, gestor de tareas vinculado al temporizador e integración modular con **Spotify** (estilo Waze) para controlar música de enfoque sin distracciones.
 
-## Documentación de Producto
+## Documentación de Producto y Despliegue
 - [Visión de Producto, Misión e Identidad Visual (SVG)](./docs/ADIP_PRODUCT_VISION.md)
+- [Guía de Despliegue Automatizado en AWS EC2 con Docker](./docs/DEPLOY_AWS_EC2.md)
 
 ## Arquitectura del Monorepo
 
@@ -63,7 +64,15 @@ adip-pomodoro/
 │   ├── nginx.conf                    # SPA + reverse proxy /api -> backend:4000
 │   ├── vercel.json
 │   └── .env.example
-├── docs/ADIP_PRODUCT_VISION.md
+├── docs/
+│   ├── ADIP_PRODUCT_VISION.md
+│   └── DEPLOY_AWS_EC2.md             # Guía completa de despliegue en AWS EC2 + Docker
+├── scripts/
+│   ├── setup-docker.sh               # User Data EC2 (Swap 2GB + Docker + Compose + Git)
+│   ├── init-prod-env.sh              # Generador seguro de .env de producción (JWT >= 32 chars)
+│   ├── deploy-update.sh              # Pull, build y verificación de /api/health en EC2
+│   ├── smoke-test.ps1                # Prueba E2E automatizada desde Windows PowerShell
+│   └── smoke-test.sh                 # Prueba E2E automatizada desde Linux/EC2
 ├── docker-compose.yml                # PostgreSQL local para desarrollo
 ├── docker-compose.prod.yml           # Stack completo para AWS EC2 (Frontend+Nginx, Backend, PG)
 ├── .env.example
@@ -133,28 +142,21 @@ npm run build
 ## Despliegue en Producción
 
 ### Opción A: AWS EC2 con Docker Compose + Nginx (Recomendado Full-Stack)
-1. Conéctate a tu instancia EC2 (Ubuntu/Amazon Linux con Docker y Docker Compose instalados) y clona el repositorio.
-2. Configura el archivo `.env` en la raíz a partir de `.env.example`:
+Consulta el manual paso a paso con AWS CLI desde PowerShell en [docs/DEPLOY_AWS_EC2.md](./docs/DEPLOY_AWS_EC2.md). En resumen, dentro de tu instancia EC2:
+1. Clona el repositorio y genera el archivo `.env` de producción con secretos seguros:
    ```bash
-   cp .env.example .env
-   nano .env
+   bash scripts/init-prod-env.sh
    ```
-   Asegúrate de establecer valores seguros para:
-   - `POSTGRES_PASSWORD`
-   - `JWT_SECRET` (mínimo 32 caracteres aleatorios)
-   - `FRONTEND_URL` (ej. `https://tu-dominio.com` o `http://<IP_EC2>`)
-   - `CORS_ORIGINS` (mismo valor que `FRONTEND_URL`)
-   - `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` y `SPOTIFY_REDIRECT_URI` (ej. `https://tu-dominio.com/api/spotify/callback`)
-   - `VITE_API_URL=` (vacío, ya que Nginx hace reverse proxy de `/api/*` hacia `backend:4000`)
-3. Construye y levanta los servicios:
+2. Construye, levanta el stack y verifica el estado de salud automáticamente:
    ```bash
-   docker compose -f docker-compose.prod.yml up -d --build
+   bash scripts/deploy-update.sh --no-pull
    ```
-4. Verifica el estado y salud de los contenedores:
+3. Ejecuta la verificación End-to-End (Frontend, `/api/health`, Auth JWT, CRUD de tareas y transacción ACID):
    ```bash
-   docker compose -f docker-compose.prod.yml ps
-   curl http://localhost/api/health
+   bash scripts/smoke-test.sh http://127.0.0.1
    ```
+   *(Desde Windows PowerShell puedes ejecutar `.\scripts\smoke-test.ps1 -BaseUrl http://<IP_EC2>`.)*
+
 Los datos de PostgreSQL persisten en el volumen Docker `adip_postgres_data`.
 
 ### Opción B: Frontend en Vercel + Backend en AWS EC2 / Render / Railway

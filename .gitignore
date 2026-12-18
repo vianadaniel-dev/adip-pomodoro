@@ -10,6 +10,10 @@ coverage/
 .env.local
 .env.*.local
 !.env.example
+*.pem
+*.key
+*.ppk
+.aws-deploy.json
 
 # Volúmenes y datos locales de bases de datos
 pgdata/
