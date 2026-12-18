@@ -54,7 +54,7 @@ Crear un Security Group en la VPC por defecto con:
 
 ```powershell
 $SG_ID = aws ec2 create-security-group `
-  --group-name sg-adip-prod `
+  --group-name adip-prod-sg `
   --description "SSH (admin) y HTTP (80) para ADIP Pomodoro" `
   --query 'GroupId' `
   --output text
@@ -96,7 +96,7 @@ $INSTANCE_ID = aws ec2 run-instances `
   --instance-type $INSTANCE_TYPE `
   --key-name llave-adip `
   --security-group-ids $SG_ID `
-  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"VolumeSize":20,"VolumeType":"gp3"}}]' `
+  --block-device-mappings "DeviceName=/dev/sda1,Ebs={VolumeSize=20,VolumeType=gp3,DeleteOnTermination=true}" `
   --user-data file://scripts/setup-docker.sh `
   --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=ec2-adip-pomodoro}]' `
   --query 'Instances[0].InstanceId' `
