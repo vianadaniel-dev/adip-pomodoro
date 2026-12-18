@@ -63,6 +63,7 @@ $MI_IP = (Invoke-RestMethod -Uri "https://checkip.amazonaws.com").Trim()
 
 aws ec2 authorize-security-group-ingress --group-id $SG_ID --protocol tcp --port 22 --cidr "$MI_IP/32"
 aws ec2 authorize-security-group-ingress --group-id $SG_ID --protocol tcp --port 80 --cidr "0.0.0.0/0"
+aws ec2 authorize-security-group-ingress --group-id $SG_ID --protocol tcp --port 443 --cidr "0.0.0.0/0"
 
 Write-Host "Security Group: $SG_ID | IP autorizada para SSH: $MI_IP/32"
 ```

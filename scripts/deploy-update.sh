@@ -47,10 +47,17 @@ fi
 echo "[ADIP Deploy] Construyendo y levantando servicios de producción..."
 docker compose -f docker-compose.prod.yml up -d --build --remove-orphans
 
-echo "[ADIP Deploy] Esperando respuesta saludable en http://127.0.0.1/api/health ..."
+DOMAIN_VAL="$(grep -E '^DOMAIN=' .env 2>/dev/null | head -n1 | cut -d'=' -f2- | tr -d '[:space:]' || true)"
+if [[ -n "${DOMAIN_VAL}" && "${DOMAIN_VAL}" != ":80" ]]; then
+  HEALTH_URL="https://${DOMAIN_VAL}/api/health"
+else
+  HEALTH_URL="http://127.0.0.1/api/health"
+fi
+
+echo "[ADIP Deploy] Esperando respuesta saludable en ${HEALTH_URL} ..."
 HEALTH_OK=false
 for attempt in $(seq 1 30); do
-  RESPONSE="$(curl -sS --max-time 3 "http://127.0.0.1/api/health" 2>/dev/null || true)"
+  RESPONSE="$(curl -sS --max-time 5 "${HEALTH_URL}" 2>/dev/null || true)"
   if echo "${RESPONSE}" | grep -q '"status":"ok"' && echo "${RESPONSE}" | grep -q '"database":"connected"'; then
     HEALTH_OK=true
     echo "[ADIP Deploy] Healthcheck OK (intento ${attempt}/30): ${RESPONSE}"
